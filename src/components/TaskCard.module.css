@@ -6,6 +6,12 @@
   background: var(--kart);
 }
 
+@media (hover: hover) {
+  .card[draggable='true'] {
+    cursor: grab;
+  }
+}
+
 .body {
   flex: 1;
   min-width: 0;

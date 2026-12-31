@@ -18,6 +18,7 @@ interface Props {
   today: string;
   saveState: SaveState | undefined;
   titleRef: Ref<HTMLHeadingElement>;
+  onDragChange: (isDragging: boolean) => void;
   onMove: (to: Status) => void;
   onToggleSubtask: (subtaskId: number) => void;
 }
@@ -28,6 +29,7 @@ export function TaskCard({
   today,
   saveState,
   titleRef,
+  onDragChange,
   onMove,
   onToggleSubtask,
 }: Props) {
@@ -37,7 +39,15 @@ export function TaskCard({
   const target = nextStatus(task.status);
 
   return (
-    <li className={styles.card}>
+    <li
+      className={styles.card}
+      draggable={saveState !== 'saving'}
+      onDragStart={(event) => {
+        event.dataTransfer.effectAllowed = 'move';
+        onDragChange(true);
+      }}
+      onDragEnd={() => onDragChange(false)}
+    >
       <DateLeaf task={task} today={today} />
 
       <div className={styles.body}>

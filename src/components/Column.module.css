@@ -1,5 +1,31 @@
 .column {
+  position: relative;
   min-width: 0;
+}
+
+/* Sürükleme sırasında sütunun kabul edip etmediğini söyler; listeyi yerinden oynatmaz. */
+.dropAllowed,
+.dropBlocked {
+  position: absolute;
+  inset: 2.75rem 0 0;
+  z-index: 1;
+  display: grid;
+  place-content: start center;
+  padding: 3rem 1.5rem;
+  border: 3px dashed var(--eylem);
+  background: rgb(23 70 63 / 88%);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 650;
+  text-align: center;
+  pointer-events: none;
+}
+
+.dropBlocked {
+  border: 0;
+  color: var(--pano-yazi);
+  font-size: 1.0625rem;
+  font-weight: 400;
 }
 
 .header {

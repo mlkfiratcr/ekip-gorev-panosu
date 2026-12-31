@@ -16,6 +16,7 @@ interface Props {
 
 export function Board({ tasks, ...columnProps }: Props) {
   const [selected, setSelected] = useState<Status>('todo');
+  const [dragged, setDragged] = useState<Task | null>(null);
   const columns = STATUSES.map((status) => ({
     status,
     tasks: tasks.filter((task) => task.status === status),
@@ -43,6 +44,8 @@ export function Board({ tasks, ...columnProps }: Props) {
             {...column}
             {...columnProps}
             isSelected={column.status === selected}
+            dragged={dragged}
+            onDragChange={setDragged}
           />
         ))}
       </div>

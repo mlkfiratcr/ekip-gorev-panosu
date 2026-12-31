@@ -1,5 +1,6 @@
-import { useRef } from 'react';
+import { type DragEvent, useRef } from 'react';
 import { isOverdue } from '../domain/dates';
+import { checkMove } from '../domain/taskRules';
 import { type Status, STATUS_LABELS, type Task, type User } from '../domain/types';
 import type { SaveState } from '../hooks/boardReducer';
 import styles from './Column.module.css';
@@ -13,6 +14,9 @@ interface Props {
   today: string;
   /** Telefonda yalnızca seçili sütun görünür. */
   isSelected: boolean;
+  /** O anda sürüklenen görev; hangi sütundan geldiği önemli değil. */
+  dragged: Task | null;
+  onDragChange: (task: Task | null) => void;
   onMove: (task: Task, to: Status) => void;
   onToggleSubtask: (taskId: number, subtaskId: number) => void;
 }
@@ -24,11 +28,14 @@ export function Column({
   saves,
   today,
   isSelected,
+  dragged,
+  onDragChange,
   onMove,
   onToggleSubtask,
 }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const titleRefs = useRef(new Map<number, HTMLHeadingElement>());
+  const dropCheck = dragged && dragged.status !== status ? checkMove(dragged, status) : null;
   const overdueCount = tasks.filter((task) => isOverdue(task, today)).length;
 
   /**
@@ -44,10 +51,25 @@ export function Column({
     onMove(task, to);
   }
 
+  // preventDefault çağrılmayan sütuna tarayıcı bırakmaya izin vermez ve kart yerine döner.
+  function handleDragOver(event: DragEvent) {
+    if (dropCheck?.allowed) event.preventDefault();
+  }
+
+  function handleDrop(event: DragEvent) {
+    event.preventDefault();
+    if (!dragged) return;
+    // Taşınan kart sayfadan kalktığı için dragend olayı gelmeyebilir.
+    onDragChange(null);
+    onMove(dragged, status);
+  }
+
   return (
     <section
       className={isSelected ? styles.column : `${styles.column} ${styles.notSelected}`}
       aria-labelledby={`column-${status}`}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
     >
       <header className={styles.header}>
         <h2 id={`column-${status}`} ref={headingRef} tabIndex={-1}>
@@ -55,6 +77,12 @@ export function Column({
         </h2>
         {overdueCount > 0 && <p className={styles.overdue}>{overdueCount} gecikmiş</p>}
       </header>
+
+      {dropCheck && (
+        <p className={dropCheck.allowed ? styles.dropAllowed : styles.dropBlocked}>
+          {dropCheck.allowed ? 'Buraya bırakın' : dropCheck.reason}
+        </p>
+      )}
 
       {tasks.length === 0 ? (
         <p className={styles.empty}>Bu sütunda görev yok.</p>
@@ -73,6 +101,7 @@ export function Column({
                 if (element) titleRefs.current.set(task.id, element);
                 else titleRefs.current.delete(task.id);
               }}
+              onDragChange={(isDragging) => onDragChange(isDragging ? task : null)}
               onMove={(to) => handleMove(task, to)}
               onToggleSubtask={(subtaskId) => onToggleSubtask(task.id, subtaskId)}
             />
