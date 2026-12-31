@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { App } from './App';
@@ -70,5 +70,32 @@ it('arama ve filtreyi birlikte uygular, sonuç yoksa temizlemeyi önerir', async
 
   await userEvent.type(screen.getByRole('searchbox'), ' xyz');
   await userEvent.click(screen.getByRole('button', { name: 'Filtreleri temizle' }));
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(200);
+});
+
+it('sürüklenen kart için izin verilmeyen sütunda nedeni gösterir, izin verilene taşır', async () => {
+  await openBoard();
+  const dragged = column('To Do').getByText(TODO_ID).closest('li')!;
+
+  fireEvent.dragStart(dragged, { dataTransfer: {} });
+  expect(column('Done').getByText('Görev önce In Progress sütununa taşınmalı.')).toBeDefined();
+
+  fireEvent.drop(screen.getByRole('region', { name: /^Done/ }));
+  expect(column('To Do').getByText(TODO_ID)).toBeDefined();
+
+  fireEvent.dragStart(dragged, { dataTransfer: {} });
+  fireEvent.drop(screen.getByRole('region', { name: /^In Progress/ }));
+  expect(column('In Progress').getByText(TODO_ID)).toBeDefined();
+});
+
+it('ekip şeridinde seçilen kişinin görevlerini gösterir, ikinci tıklamada seçimi kaldırır', async () => {
+  await openBoard();
+  const unassigned = screen.getByRole('button', { name: /^Atanmamış/ });
+
+  await userEvent.click(unassigned);
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(5);
+  expect(window.location.search).toBe('?kisi=yok');
+
+  await userEvent.click(unassigned);
   expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(200);
 });

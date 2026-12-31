@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react';
+import { startTransition, useEffect, useReducer, useState } from 'react';
 import { createTask, fetchBoard, saveStatus } from '../api/boardApi';
 import { checkMove } from '../domain/taskRules';
 import type { NewTask, Status, Task } from '../domain/types';
@@ -37,17 +37,22 @@ export function useBoard() {
     dispatch({ type: 'subtaskToggled', taskId, subtaskId });
   }
 
-  /** Kartı hemen taşır; kayıt başarısız olursa geri alır ve false döner. */
+  /**
+   * Kartı hemen taşır; kayıt başarısız olursa geri alır ve false döner.
+   * Yer değişiklikleri startTransition içinde, çünkü ViewTransition yalnızca onları canlandırır.
+   */
   async function moveTask(task: Task, to: Status): Promise<boolean> {
     if (state.saves[task.id] === 'saving' || !checkMove(task, to).allowed) return false;
 
-    dispatch({ type: 'moveStarted', taskId: task.id, to });
+    startTransition(() => dispatch({ type: 'moveStarted', taskId: task.id, to }));
     try {
       await saveStatus(task.id, to);
       dispatch({ type: 'moveSaved', taskId: task.id });
       return true;
     } catch {
-      dispatch({ type: 'moveFailed', taskId: task.id, from: task.status });
+      startTransition(() =>
+        dispatch({ type: 'moveFailed', taskId: task.id, from: task.status }),
+      );
       return false;
     }
   }

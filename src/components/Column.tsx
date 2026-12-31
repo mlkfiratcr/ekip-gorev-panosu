@@ -12,6 +12,7 @@ interface Props {
   users: User[];
   saves: Record<number, SaveState | undefined>;
   today: string;
+  revealedId: number | null;
   /** Telefonda yalnızca seçili sütun görünür. */
   isSelected: boolean;
   /** O anda sürüklenen görev; hangi sütundan geldiği önemli değil. */
@@ -27,6 +28,7 @@ export function Column({
   users,
   saves,
   today,
+  revealedId,
   isSelected,
   dragged,
   onDragChange,
@@ -96,6 +98,7 @@ export function Column({
                 users.find((user) => user.id === task.assigneeId)?.name ?? 'Atanmamış'
               }
               today={today}
+              isRevealed={task.id === revealedId}
               saveState={saves[task.id]}
               titleRef={(element) => {
                 if (element) titleRefs.current.set(task.id, element);

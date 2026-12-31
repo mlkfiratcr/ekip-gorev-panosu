@@ -61,3 +61,17 @@ button {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+::view-transition-group(.card-move) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

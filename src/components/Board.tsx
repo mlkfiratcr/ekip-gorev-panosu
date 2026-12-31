@@ -10,6 +10,7 @@ interface Props {
   users: User[];
   saves: Record<number, SaveState | undefined>;
   today: string;
+  revealedId: number | null;
   onMove: (task: Task, to: Status) => void;
   onToggleSubtask: (taskId: number, subtaskId: number) => void;
 }

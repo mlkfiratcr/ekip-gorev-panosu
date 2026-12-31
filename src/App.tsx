@@ -17,6 +17,8 @@ export function App() {
   const { filters, setFilters, clearFilters } = useFilters();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [notice, setNotice] = useState('');
+  /** En son taşınan veya eklenen görev; uzun sütunda kaybolmasın diye gösterilir. */
+  const [revealedId, setRevealedId] = useState<number | null>(null);
 
   const today = todayIso();
   const visibleTasks = board.tasks
@@ -24,6 +26,7 @@ export function App() {
     .sort(compareByDueDate);
 
   async function handleMove(task: Task, to: Status) {
+    setRevealedId(task.id);
     setNotice(`“${task.title}” ${STATUS_LABELS[to]} sütununa taşındı.`);
     const saved = await board.moveTask(task, to);
     if (!saved) {
@@ -36,6 +39,7 @@ export function App() {
   async function handleAdd(newTask: NewTask) {
     const task = await board.addTask(newTask);
     setIsDialogOpen(false);
+    setRevealedId(task.id);
     setNotice(
       matchesFilters(task, filters)
         ? `“${task.title}” To Do sütununa eklendi.`
@@ -61,6 +65,7 @@ export function App() {
         users={board.users}
         saves={board.saves}
         today={today}
+        revealedId={revealedId}
         onMove={handleMove}
         onToggleSubtask={board.toggleSubtask}
       />
