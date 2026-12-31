@@ -12,11 +12,12 @@ export function openSubtaskCount(task: Task): number {
 }
 
 export function checkMove(task: Task, target: Status): MoveCheck {
+  if (STATUSES.indexOf(target) < STATUSES.indexOf(task.status)) {
+    return { allowed: false, reason: 'Görevler geri taşınamaz.' };
+  }
+
   if (target !== nextStatus(task.status)) {
-    return {
-      allowed: false,
-      reason: 'Görevler yalnızca bir sonraki sütuna taşınabilir.',
-    };
+    return { allowed: false, reason: 'Görev önce In Progress sütununa taşınmalı.' };
   }
 
   const openCount = openSubtaskCount(task);
