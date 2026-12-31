@@ -1,0 +1,63 @@
+:root {
+  --pano: #17463f;
+  --pano-acik: #235a51;
+  --pano-yazi: #e4efeb;
+  --kart: #ffffff;
+  --murekkep: #15312c;
+  --murekkep-soluk: #50665f;
+  --cizgi: #c9d6d1;
+  --yaprak: #e2ece8;
+  --eylem: #f6c445;
+  --gecikme: #b8231f;
+
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--murekkep);
+  background: var(--pano);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* İki renkli çerçeve hem koyu panoda hem beyaz kartta görünür. */
+:focus-visible {
+  outline: 3px solid var(--eylem);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px var(--murekkep);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
