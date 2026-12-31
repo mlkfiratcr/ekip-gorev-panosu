@@ -1,0 +1,39 @@
+.bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem 0.75rem;
+}
+
+.bar label {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--pano-yazi);
+  font-size: 0.875rem;
+}
+
+.search {
+  grid-column: 1 / -1;
+}
+
+.bar input,
+.bar select {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--yaprak);
+  color: var(--murekkep);
+  /* 16 pikselden küçük alanlarda iPhone odaklanınca sayfayı büyütür. */
+  font-size: 1rem;
+}
+
+@media (min-width: 900px) {
+  .bar {
+    grid-template-columns: 16rem 9rem 7.5rem;
+  }
+
+  .search {
+    grid-column: auto;
+  }
+}

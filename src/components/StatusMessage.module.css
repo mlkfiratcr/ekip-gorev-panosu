@@ -1,0 +1,26 @@
+.message {
+  max-width: 34rem;
+  padding: 3rem 0;
+  color: var(--pano-yazi);
+}
+
+.message h2 {
+  font-size: 1.75rem;
+  font-stretch: 112%;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.message p {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.message button {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--eylem);
+  color: var(--murekkep);
+  font-weight: 650;
+}

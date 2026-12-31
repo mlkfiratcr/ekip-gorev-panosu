@@ -1,0 +1,32 @@
+.text {
+  padding-block: 0.25rem 0.75rem;
+  color: var(--pano-yazi);
+  font-size: 1.125rem;
+}
+
+.column {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.column + .column {
+  display: none;
+}
+
+.card {
+  height: 8rem;
+  border-radius: 3px;
+  background: var(--pano-acik);
+}
+
+@media (min-width: 900px) {
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .column + .column {
+    display: grid;
+  }
+}
