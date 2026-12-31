@@ -82,6 +82,8 @@
   }
 
   .list {
+    /* Gizli ekran okuyucu metinleri listenin dışına taşıp sayfayı uzatmasın. */
+    position: relative;
     align-content: start;
     overflow-y: auto;
     /* Odak çerçevesi kaydırma alanının kenarında kesilmesin. */
