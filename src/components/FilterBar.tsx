@@ -1,44 +1,23 @@
 import type { Filters } from '../domain/filters';
-import { PRIORITIES, PRIORITY_LABELS, type User } from '../domain/types';
+import { PRIORITIES, PRIORITY_LABELS } from '../domain/types';
 import styles from './FilterBar.module.css';
 
 interface Props {
   filters: Filters;
-  users: User[];
   onChange: (filters: Filters) => void;
 }
 
-export function FilterBar({ filters, users, onChange }: Props) {
-  function changeAssignee(value: string) {
-    const assignee = value === 'all' || value === 'unassigned' ? value : Number(value);
-    onChange({ ...filters, assignee });
-  }
-
+/** Başlık araması ve öncelik. Kişi filtresi TeamStrip içinde. */
+export function FilterBar({ filters, onChange }: Props) {
   return (
     <search className={styles.bar}>
-      <label className={styles.search}>
+      <label>
         Başlıkta ara
         <input
           type="search"
           value={filters.search}
           onChange={(event) => onChange({ ...filters, search: event.target.value })}
         />
-      </label>
-
-      <label>
-        Atanan kişi
-        <select
-          value={filters.assignee}
-          onChange={(event) => changeAssignee(event.target.value)}
-        >
-          <option value="all">Herkes</option>
-          {users.map((user) => (
-            <option key={user.id} value={user.id}>
-              {user.name}
-            </option>
-          ))}
-          <option value="unassigned">Atanmamış</option>
-        </select>
       </label>
 
       <label>

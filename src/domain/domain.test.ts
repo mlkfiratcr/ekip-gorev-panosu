@@ -3,6 +3,7 @@ import { isOverdue, todayIso } from './dates';
 import { compareByDueDate, matchesFilters, NO_FILTERS } from './filters';
 import { validateNewTask } from './newTask';
 import { testTask } from './testTask';
+import { workloadOf } from './workload';
 
 const TODAY = '2026-12-31';
 
@@ -65,4 +66,13 @@ describe('yeni görev doğrulaması', () => {
     expect(errors.title).toBeDefined();
     expect(errors.dueDate).toBeDefined();
   });
+});
+
+it('iş yükünde yalnızca bitmemiş görevleri sayar', () => {
+  const tasks = [
+    testTask({ dueDate: '2026-12-01' }),
+    testTask({ dueDate: null }),
+    testTask({ dueDate: '2026-12-01', status: 'done' }),
+  ];
+  expect(workloadOf(tasks, TODAY)).toEqual({ open: 2, overdue: 1 });
 });

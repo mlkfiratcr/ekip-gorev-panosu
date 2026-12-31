@@ -5,6 +5,7 @@ import { FilterBar } from './components/FilterBar';
 import { LoadingBoard } from './components/LoadingBoard';
 import { NewTaskDialog } from './components/NewTaskDialog';
 import { StatusMessage } from './components/StatusMessage';
+import { TeamStrip } from './components/TeamStrip';
 import { todayIso } from './domain/dates';
 import { compareByDueDate, hasActiveFilters, matchesFilters } from './domain/filters';
 import { type NewTask, type Status, STATUS_LABELS, type Task } from './domain/types';
@@ -42,20 +43,7 @@ export function App() {
     );
   }
 
-  function renderBoard() {
-    if (board.phase === 'loading') return <LoadingBoard />;
-
-    if (board.phase === 'error') {
-      return (
-        <StatusMessage
-          title="Görevler yüklenemedi"
-          action={{ label: 'Tekrar dene', onClick: board.retry }}
-        >
-          Sunucudan yanıt alınamadı. Bağlantınızı kontrol edip tekrar deneyin.
-        </StatusMessage>
-      );
-    }
-
+  function renderTasks() {
     if (visibleTasks.length === 0 && hasActiveFilters(filters)) {
       return (
         <StatusMessage
@@ -91,10 +79,34 @@ export function App() {
         >
           Yeni görev
         </button>
-        <FilterBar filters={filters} users={board.users} onChange={setFilters} />
+        <FilterBar filters={filters} onChange={setFilters} />
       </header>
 
-      <main className={styles.main}>{renderBoard()}</main>
+      <main className={styles.main}>
+        {board.phase === 'loading' && <LoadingBoard />}
+
+        {board.phase === 'error' && (
+          <StatusMessage
+            title="Görevler yüklenemedi"
+            action={{ label: 'Tekrar dene', onClick: board.retry }}
+          >
+            Sunucudan yanıt alınamadı. Bağlantınızı kontrol edip tekrar deneyin.
+          </StatusMessage>
+        )}
+
+        {board.phase === 'ready' && (
+          <>
+            <TeamStrip
+              tasks={board.tasks}
+              users={board.users}
+              today={today}
+              selected={filters.assignee}
+              onSelect={(assignee) => setFilters({ ...filters, assignee })}
+            />
+            {renderTasks()}
+          </>
+        )}
+      </main>
 
       {/* Ekran okuyucunun değişiklikleri duyması için bu alan hep sayfada durur. */}
       <div className={styles.notice} role="status">
