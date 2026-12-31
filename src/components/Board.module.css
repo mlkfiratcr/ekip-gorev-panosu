@@ -1,0 +1,46 @@
+.switcher {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 -1rem 0.75rem;
+  background: var(--pano);
+  border-bottom: 1px solid var(--pano-yazi);
+}
+
+.switcher button {
+  min-height: 3rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--pano-yazi);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.switcher button[aria-pressed='true'] {
+  border-bottom-color: var(--eylem);
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .switcher {
+    display: none;
+  }
+
+  .board {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 1.5rem;
+    height: 100%;
+  }
+}

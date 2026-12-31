@@ -1,0 +1,66 @@
+.column {
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.25rem 0.25rem 0.625rem;
+  color: var(--pano-yazi);
+}
+
+.header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+
+.count {
+  font-weight: 400;
+  font-stretch: 100%;
+}
+
+.overdue {
+  padding: 0.0625rem 0.5rem;
+  background: var(--gecikme);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.empty {
+  padding: 1.5rem 1rem;
+  border: 1.5px dashed var(--pano-yazi);
+  color: var(--pano-yazi);
+}
+
+/* Telefonda sütunlar yan yana sığmaz: sekmeyle seçilen tek sütun görünür. */
+@media (max-width: 899px) {
+  .notSelected {
+    display: none;
+  }
+}
+
+/* Geniş ekranda her sütun kendi içinde kayar; başlık ve filtreler yerinde kalır. */
+@media (min-width: 900px) {
+  .column {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .list {
+    align-content: start;
+    overflow-y: auto;
+    /* Odak çerçevesi kaydırma alanının kenarında kesilmesin. */
+    margin: 0 -6px;
+    padding: 6px;
+    scrollbar-color: var(--pano-yazi) transparent;
+  }
+}

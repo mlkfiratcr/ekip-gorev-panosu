@@ -1,0 +1,42 @@
+.leaf {
+  width: 4.25rem;
+  flex: none;
+  align-self: flex-start;
+  padding: 0.5rem 0.25rem 0.375rem;
+  border-top: 4px solid var(--pano-acik);
+  background: var(--yaprak);
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.day {
+  display: block;
+  font-size: 1.875rem;
+  font-weight: 750;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.month {
+  font-stretch: 85%;
+  white-space: nowrap;
+}
+
+.overdue {
+  border-top-color: #7d1411;
+  background: var(--gecikme);
+  color: #fff;
+}
+
+.late {
+  margin-top: 0.25rem;
+  font-weight: 650;
+  font-stretch: 85%;
+}
+
+.noDate {
+  padding-block: 0.875rem;
+  border-top-style: dashed;
+  color: var(--murekkep-soluk);
+}

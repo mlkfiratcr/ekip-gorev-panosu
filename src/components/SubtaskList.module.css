@@ -1,0 +1,25 @@
+.panel {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--cizgi);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  font-size: 0.9375rem;
+}
+
+.row input {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  accent-color: var(--pano);
+}
+
+.note {
+  padding-block: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--murekkep-soluk);
+}
