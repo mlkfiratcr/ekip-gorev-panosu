@@ -1,0 +1,106 @@
+.page {
+  max-width: 100rem;
+  margin: 0 auto;
+  /* Alttaki boşluk, bildirim açıkken son kartın düğmesini erişilebilir tutar. */
+  padding: 1rem 1rem 6rem;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.header h1 {
+  font-size: 1.375rem;
+  font-weight: 780;
+  font-stretch: 118%;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.newTask {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--eylem);
+  font-weight: 700;
+}
+
+.header search {
+  grid-column: 1 / -1;
+}
+
+.newTask:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.notice {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.notice p {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 40rem;
+  padding: 0.75rem 1rem;
+  border-left: 6px solid var(--eylem);
+  background: var(--murekkep);
+  color: #fff;
+  pointer-events: auto;
+}
+
+.notice span {
+  overflow-wrap: anywhere;
+}
+
+.notice button {
+  min-height: 2.25rem;
+  border: 0;
+  background: none;
+  color: var(--eylem);
+  font-weight: 650;
+}
+
+@media (min-width: 900px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    /* Alçak pencerede veya yakınlaştırmada sütunlar ezilmek yerine sayfa kayar. */
+    min-height: 34rem;
+    padding: 1.25rem 1.5rem 0.75rem;
+  }
+
+  .header {
+    display: flex;
+    align-items: end;
+    gap: 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+    line-height: 2.75rem;
+  }
+
+  .header search {
+    margin-left: auto;
+  }
+
+  .main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+}
