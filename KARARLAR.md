@@ -7,12 +7,12 @@
 - **Alternatif:** Sütunları yatay kaydırmak. 375 pikselde yandaki sütunun varlığı zor fark edilir ve dikey kaydırmayla karışır.
 - **Bedeli:** Telefonda iki sütun yan yana karşılaştırılamaz.
 
-## 2. Taşıma için tek düğme, sürükle-bırak yok
+## 2. Taşımanın asıl yolu tek düğme
 
-- **Karar:** Kartta yalnızca gidilebilecek sütunun düğmesi var. Taşınamıyorsa düğme soluklaşır ve nedeni yanında yazar ("1 alt görev tamamlanmadı."); basılırsa alt görevler açılır. Kural `domain/taskRules.ts` içindeki `checkMove` fonksiyonunda tek yerde; hem kart hem `useBoard` onu kullanır.
-- **Neden:** Her görevin gidebileceği en fazla bir sütun var, menüde seçilecek bir şey olmazdı. Geri taşıma da yasak olduğu için yanlış yere bırakılan bir kart düzeltilemezdi. Düğme fareyle, dokunarak ve klavyeyle aynı çalışıyor.
-- **Alternatif:** Sürükle-bırak. Klavye için yine ayrı bir yol gerekirdi.
-- **Bedeli:** Pano alışkanlığı olan biri kartı sürüklemeyi deneyip sonuç alamayabilir. Yanlış basılan düğmenin de geri dönüşü yok; her taşımada onay istemek 200 görevde yorucu olacağı için eklemedim.
+- **Karar:** Kartta yalnızca gidilebilecek sütunun düğmesi var. Taşınamıyorsa düğme soluklaşır ve nedeni yanında yazar ("1 alt görev tamamlanmadı."); basılırsa alt görevler açılır. Kural `domain/taskRules.ts` içindeki `checkMove` fonksiyonunda tek yerde; düğme, sürükle-bırak ve `useBoard` onu kullanır.
+- **Neden:** Her görevin gidebileceği en fazla bir sütun var, menüde seçilecek bir şey olmazdı. Düğme fareyle, dokunarak ve klavyeyle aynı çalışıyor.
+- **Alternatif:** Üç durumu listeleyen bir menü veya yalnızca sürükle-bırak. İkincisinde klavye için yine ayrı bir yol gerekirdi.
+- **Bedeli:** Görevler geri taşınamadığı için yanlış basılan düğmenin dönüşü yok. Her taşımada onay istemek 200 görevde yorucu olacağı için eklemedim.
 
 ## 3. Durum yönetimi: tek `useReducer`, ek kütüphane yok
 
@@ -66,7 +66,7 @@ Kart In Progress sütununa geri dönmeli ve üzerinde "Kaydedilemedi, görev ger
 
 **2. Bunu kodunda nasıl yönetirdin?**
 
-Bunu kodladım; `/?hata=kayit` adresiyle denenebilir. `useBoard.moveTask` sırasıyla şunları yapar:
+Bunu kodladım; adresin sonuna `?hata=kayit` ekleyerek denenebilir. `useBoard.moveTask` sırasıyla şunları yapar:
 
 1. `moveStarted`: kartı hemen taşır ve görevi "kaydediliyor" diye işaretler. Bu sırada aynı görev yeniden taşınamaz, böylece iki istek birbirini ezmez.
 2. `saveStatus`: değişikliği servise gönderir.
@@ -77,5 +77,9 @@ Bütün listenin eski kopyasına dönmüyorum, çünkü o iki saniyede Mehmet ba
 ## Ek özellikler
 
 - **Kaydedilemeyen taşımayı geri alma:** Düşünme sorusunu çalışır halde göstermek için ekledim. Kullanıcı taşırken beklemiyor, hata olursa da yanlış bilgiyle kalmıyor.
+- **Sürükle-bırak:** Pano kullanan biri önce kartı tutup çekmeyi dener. Kart tutulunca izin veren sütun "Buraya bırakın", diğerleri nedenini yazıyor; böylece taşıma kuralları denerken öğreniliyor. Tarayıcının kendi sürükleme özelliği yettiği için kütüphane eklemedim. Bedeli: dokunmatik ekranda çalışmıyor, orada düğme var.
+- **Ekip şeridi:** Kişi filtresi açılır liste yerine iş yükünü de gösteren düğmeler. Gecikmiş 51 görevin kimlerde biriktiği filtre denemeden görülüyor. Çubukların uzunluğu en çok açık işi olan kişiye göre. Bedeli: ekip büyürse şerit yana kaydırılır, 15-20 kişide açılır liste daha uygun olurdu.
+- **Taşıma animasyonu:** Sütunlar tarihe göre sıralı olduğu için taşınan kart 50 kartın arasına girip gözden kayboluyordu. Şimdi hedef sütun o karta kayıyor, kart yeni yerine süzülüyor ve kısa süre parlıyor. React'in `ViewTransition` bileşenini kullandım, ek paket yok. Desteklemeyen tarayıcıda kart animasyonsuz taşınır; işletim sisteminde hareketi azaltmayı seçenlere animasyon gösterilmez.
 - **Filtrelerin adres satırında durması:** Sayfa yenilenince korunuyor ve "Can'ın yüksek öncelikli görevleri" gibi bir görünüm bağlantı olarak ekip arkadaşına gönderilebiliyor. Kütüphane gerekmedi, `useFilters.ts` yeterli oldu.
-- **Türkçe karaktere duyarsız arama:** "odeme" yazınca "Ödeme" bulunuyor; telefonda Türkçe klavye kullanmayanlar da görevi bulabiliyor.
+- **Türkçe karaktere duyarsız arama:** "odeme" yazınca "Ödeme" bulunuyor; Türkçe klavye kullanmayanlar da görevi bulabiliyor.
+- **Otomatik test ve canlı demo:** GitHub Actions testleri temiz bir bilgisayarda çalıştırıyor ve geçerse panoyu GitHub Pages'e koyuyor. Projeyi incelemek için kurulum gerekmiyor.
